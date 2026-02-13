@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа - ВкусВилл</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .order-container { display: flex; flex-wrap: wrap; gap: 40px; margin: 40px 0; }
+        .order-form { flex: 2; min-width: 300px; }
+        .order-summary { flex: 1; min-width: 300px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 25px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-input { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+        .form-row { display: flex; gap: 20px; }
+        .form-row .form-group { flex: 1; }
+        .delivery-time { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .time-btn { padding: 12px 20px; border: 2px solid #ddd; background: white; border-radius: 8px; cursor: pointer; }
+        .time-btn.active { border-color: #4CAF50; background: #e8f5e9; }
+        .order-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .submit-btn { background: #4CAF50; color: white; border: none; padding: 18px; width: 100%; border-radius: 8px; font-size: 18px; cursor: pointer; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> Вкус<span>Вилл</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="catalog.html"><i class="fas fa-store"></i> Каталог</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> О нас</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-address-book"></i> Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="font-size: 32px; margin: 30px 0; color: #2e7d32;"><i class="fas fa-credit-card"></i> Оформление заказа</h1>
+        
+        <div class="order-container">
+            <!-- Форма -->
+            <div class="order-form">
+                <h2 style="margin-bottom: 25px;">Данные для доставки</h2>
+                
+                <form id="order-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Имя *</label>
+                            <input type="text" class="form-input" placeholder="Иван Иванов" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Телефон *</label>
+                            <input type="tel" class="form-input" placeholder="+7 (900) 123-45-67" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Адрес доставки *</label>
+                        <input type="text" class="form-input" placeholder="Улица, дом, квартира" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Комментарий к заказу</label>
+                        <textarea class="form-input" rows="4" placeholder="Например: позвонить за час до доставки..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Способ оплаты</label>
+                        <select class="form-input">
+                            <option>Наличными курьеру</option>
+                            <option>Картой онлайн</option>
+                            <option>Картой курьеру</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Время доставки</label>
+                        <div class="delivery-time">
+                            <button type="button" class="time-btn active">Как можно скорее</button>
+                            <button type="button" class="time-btn">10:00 - 14:00</button>
+                            <button type="button" class="time-btn">14:00 - 18:00</button>
+                            <button type="button" class="time-btn">18:00 - 22:00</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="display: flex; align-items: start; cursor: pointer;">
+                            <input type="checkbox" style="margin-right: 10px; margin-top: 5px;" required>
+                            <span>Я согласен с <a href="#" style="color: #4CAF50;">правилами обработки персональных данных</a> и условиями доставки</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-check-circle"></i> Подтвердить заказ
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Сводка заказа -->
+            <div class="order-summary">
+                <h2 style="margin-bottom: 25px;">Ваш заказ</h2>
+                
+                <div id="order-items">
+                    <!-- Товары будут добавляться через JS -->
+                    <div class="order-item">
+                        <span>Аквасалат с проростками "Хрустящий" × 1</span>
+                        <span>250 ₽</span>
+                    </div>
+                    <div class="order-item">
+                        <span>Чайный напиток "Жасмин" × 1</span>
+                        <span>328 ₽</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee;">
+                    <div class="order-item">
+                        <span>Товары</span>
+                        <span id="order-subtotal">578 ₽</span>
+                    </div>
+                    <div class="order-item">
+                        <span>Доставка</span>
+                        <span id="order-delivery">Бесплатно</span>
+                    </div>
+                    <div class="order-item" style="font-size: 20px; font-weight: bold; color: #2e7d32;">
+                        <span>Итого</span>
+                        <span id="order-total">578 ₽</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px; padding: 15px; background: #f9f9f9; border-radius: 8px;">
+                    <p><i class="fas fa-info-circle" style="color: #4CAF50;"></i> Курьер свяжется с вами для подтверждения заказа</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>ВкусВилл</h3>
+                <p>Свежие продукты прямо с фермы.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Помощь</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Конфиденциальность</a></li>
+                    <li><a href="#">Условия доставки</a></li>
+                    <li><a href="#">Оферта</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone"></i> 8 (800) 555-35-35</p>
+                <p><i class="fas fa-envelope"></i> support@vkusvill.ru</p>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2023 ВкусВилл. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Время доставки
+        document.querySelectorAll('.time-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Загрузка данных корзины
+        function loadOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('order-items');
+            let subtotal = 0;
+            
+            container.innerHTML = '';
+            
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'order-item';
+                itemElement.innerHTML = `
+                    <span>${item.name} × ${item.quantity}</span>
+                    <span>${item.price * item.quantity} ₽</span>
+                `;
+                container.appendChild(itemElement);
+                subtotal += item.price * item.quantity;
+            });
+            
+            document.getElementById('order-subtotal').textContent = subtotal + ' ₽';
+            
+            // Доставка
+            const deliveryElement = document.getElementById('order-delivery');
+            const totalElement = document.getElementById('order-total');
+            
+            if (subtotal >= 1000) {
+                deliveryElement.textContent = 'Бесплатно';
+                totalElement.textContent = subtotal + ' ₽';
+            } else {
+                deliveryElement.textContent = '200 ₽';
+                totalElement.textContent = (subtotal + 200) + ' ₽';
+            }
+        }
+        
+        // Оформление заказа
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Здесь обычно отправка на сервер
+            alert('Заказ успешно оформлен! С вами свяжется курьер.');
+            localStorage.removeItem('cart'); // Очищаем корзину
+            updateCartCount();
+            location.href = 'index.html'; // Переход на главную
+        });
+        
+        // Загружаем данные при загрузке страницы
+        document.addEventListener('DOMContentLoaded', loadOrderSummary);
+    </script>
+</body>
+</html>

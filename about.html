@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О компании - ВкусВилл</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-hero { background: linear-gradient(to right, #2e7d32, #4CAF50); color: white; padding: 80px 0; text-align: center; border-radius: 0 0 20px 20px; margin-bottom: 50px; }
+        .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin: 50px 0; }
+        .principle-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; }
+        .principle-icon { font-size: 50px; color: #4CAF50; margin-bottom: 20px; }
+        .timeline { margin: 50px 0; }
+        .timeline-item { display: flex; margin-bottom: 40px; }
+        .timeline-year { font-size: 24px; font-weight: bold; color: #4CAF50; min-width: 120px; }
+        .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin: 50px 0; }
+        .team-member { text-align: center; }
+        .team-photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 5px solid #f0f9f0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> Вкус<span>Вилл</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="catalog.html"><i class="fas fa-store"></i> Каталог</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> О нас</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-address-book"></i> Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Герой -->
+        <div class="about-hero">
+            <h1 style="font-size: 42px; margin-bottom: 20px;">ВкусВилл — натуральные продукты</h1>
+            <p style="font-size: 20px; max-width: 800px; margin: 0 auto;">Мы доставляем свежие фермерские продукты прямо к вашему столу с 2010 года</p>
+        </div>
+
+        <!-- О компании -->
+        <section>
+            <h2 style="font-size: 32px; margin-bottom: 25px; color: #2e7d32;">О нашей компании</h2>
+            <p style="font-size: 18px; line-height: 1.8; margin-bottom: 30px;">
+                <strong>ВкусВилл</strong> — это сеть магазинов натуральных продуктов, которая начиналась с небольшой фермы в Подмосковье. 
+                Сегодня мы объединяем более 200 местных производителей и фермеров, чтобы предоставлять вам самые свежие и качественные продукты.
+            </p>
+            <p style="font-size: 18px; line-height: 1.8;">
+                Наша миссия — сделать натуральные фермерские продукты доступными каждому. Мы тщательно отбираем поставщиков, 
+                контролируем качество на всех этапах и доставляем продукты в кратчайшие сроки, чтобы сохранить их свежесть и пользу.
+            </p>
+        </section>
+
+        <!-- Принципы -->
+        <section>
+            <h2 style="font-size: 32px; margin: 50px 0 30px; color: #2e7d32;">Наши принципы</h2>
+            <div class="principles">
+                <div class="principle-card">
+                    <div class="principle-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Натуральность</h3>
+                    <p>Только натуральные ингредиенты без искусственных добавок, консервантов и усилителей вкуса.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h3>Свежесть</h3>
+                    <p>Доставка в день заказа. Большинство продуктов поступают к нам прямо с фермы.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Прямые поставки</h3>
+                    <p>Работаем напрямую с фермерами, без посредников. Это гарантирует качество и честные цены.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon"><i class="fas fa-recycle"></i></div>
+                    <h3>Экологичность</h3>
+                    <p>Используем биоразлагаемую упаковку и минимизируем пластик в нашей работе.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- История -->
+        <section class="timeline">
+            <h2 style="font-size: 32px; margin-bottom: 40px; color: #2e7d32;">Наша история</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2010</div>
+                <div>
+                    <h3>Основание компании</h3>
+                    <p>Открытие первой маленькой фермы и магазина в Москве. Все начиналось с нескольких видов овощей и молочных продуктов.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2014</div>
+                <div>
+                    <h3>Запуск доставки</h3>
+                    <p>Начало службы доставки по Москве. Первые 100 постоянных клиентов.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2018</div>
+                <div>
+                    <h3>Расширение ассортимента</h3>
+                    <p>Ассортимент вырос до 5000 товаров. Появились готовые блюда, выпечка и линейка органической косметики.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2023</div>
+                <div>
+                    <h3>По всей России</h3>
+                    <p>Доставка в 50 городов России. Более 200 000 довольных клиентов.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Команда -->
+        <section>
+            <h2 style="font-size: 32px; margin: 50px 0 30px; color: #2e7d32;">Наша команда</h2>
+            <div class="team">
+                <div class="team-member">
+                    <img src="images\леся.jpg" 
+                         class="team-photo">
+                    <h3>Мухамеджанова Лейсан</h3>
+                    <p>Основатель</p>
+                </div>
+                <div class="team-member">
+                    <img src="images\соня.jpg" 
+                         class="team-photo">
+                    <h3>Кабанова София</h3>
+                    <p>Главный технолог</p>
+                </div>
+                <div class="team-member">
+                    <img src="images\уля.jpg" 
+                         class="team-photo">
+                    <h3>Кашурина Ульяна</h3>
+                    <p>Шеф-повар</p>
+                </div>
+                <div class="team-member">
+                    <img src="images\артур.png" 
+                         class="team-photo">
+                    <h3>Артур Пирожков</h3>
+                    <p>Руководитель доставки</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>ВкусВилл</h3>
+                <p>Натуральные фермерские продукты с 2010 года.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Наши принципы</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Качество</a></li>
+                    <li><a href="#">Свежесть</a></li>
+                    <li><a href="#">Натуральность</a></li>
+                    <li><a href="#">Экологичность</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone"></i> 8 (800) 555-35-35</p>
+                <p><i class="fas fa-envelope"></i> info@vkusvill.ru</p>
+                <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Фермерская, 15</p>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2023 ВкусВилл. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

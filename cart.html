@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - ВкусВилл</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-container { display: flex; flex-wrap: wrap; gap: 40px; margin: 40px 0; }
+        .cart-items { flex: 2; min-width: 300px; }
+        .cart-summary { flex: 1; min-width: 300px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .cart-item { display: flex; background: white; padding: 20px; margin-bottom: 20px; border-radius: 12px; align-items: center; }
+        .cart-item-image { width: 100px; height: 100px; object-fit: cover; border-radius: 8px; margin-right: 20px; }
+        .cart-item-info { flex: 1; }
+        .quantity-control { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+        .qty-btn { width: 35px; height: 35px; border: 1px solid #ddd; background: white; border-radius: 5px; cursor: pointer; }
+        .qty-input { width: 50px; text-align: center; padding: 8px; border: 1px solid #ddd; border-radius: 5px; }
+        .remove-btn { color: #f44336; background: none; border: none; cursor: pointer; }
+        .summary-line { display: flex; justify-content: space-between; margin: 15px 0; }
+        .total { font-size: 24px; font-weight: bold; color: #2e7d32; border-top: 2px solid #eee; padding-top: 15px; }
+        .checkout-btn { background: #4CAF50; color: white; border: none; padding: 18px; width: 100%; border-radius: 8px; font-size: 18px; cursor: pointer; margin-top: 20px; }
+        .empty-cart { text-align: center; padding: 60px 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> Вкус<span>Вилл</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="catalog.html"><i class="fas fa-store"></i> Каталог</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> О нас</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-address-book"></i> Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="font-size: 32px; margin: 30px 0; color: #2e7d32;"><i class="fas fa-shopping-cart"></i> Корзина</h1>
+
+        <div class="cart-container">
+            <!-- Товары в корзине -->
+            <div class="cart-items" id="cart-items-container">
+                <!-- Товары будут добавляться через JS -->
+                <div class="empty-cart" id="empty-cart-message" style="display: none;">
+                    <i class="fas fa-shopping-cart" style="font-size: 60px; color: #ddd; margin-bottom: 20px;"></i>
+                    <h2>Корзина пуста</h2>
+                    <p>Добавьте товары из каталога</p>
+                    <a href="catalog.html" style="display: inline-block; background: #4CAF50; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; margin-top: 20px;">
+                        Перейти в каталог
+                    </a>
+                </div>
+
+                <!-- Пример товара (будет скрыт если корзина пуста) -->
+                <div class="cart-item" id="cart-item-template">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         class="cart-item-image">
+                    <div class="cart-item-info">
+                        <h3>Аквасалат с проростками "Хрустящий"</h3>
+                        <p class="product-weight">150 г</p>
+                        <p class="product-price">250 ₽/шт</p>
+                        
+                        <div class="quantity-control">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" class="qty-input" value="1" min="1">
+                            <button class="qty-btn plus">+</button>
+                            <button class="remove-btn" style="margin-left: 20px;">
+                                <i class="fas fa-trash"></i> Удалить
+                            </button>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="product-price item-total">250 ₽</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Итого -->
+            <div class="cart-summary">
+                <h2 style="margin-bottom: 25px; color: #333;">Итого</h2>
+                
+                <div class="summary-line">
+                    <span>Товары (2)</span>
+                    <span id="subtotal">500 ₽</span>
+                </div>
+                
+                <div class="summary-line">
+                    <span>Доставка</span>
+                    <span id="delivery">Бесплатно</span>
+                </div>
+                
+                <div class="summary-line total">
+                    <span>К оплате</span>
+                    <span id="total-price">500 ₽</span>
+                </div>
+
+                <button class="checkout-btn" onclick="location.href='order.html'">
+                    <i class="fas fa-credit-card"></i> Перейти к оформлению
+                </button>
+
+                <div style="margin-top: 25px; padding: 15px; background: #f9f9f9; border-radius: 8px;">
+                    <p><i class="fas fa-truck" style="color: #4CAF50;"></i> <strong>Бесплатная доставка</strong> при заказе от 1000 ₽</p>
+                    <p><i class="fas fa-clock" style="color: #4CAF50;"></i> Доставка сегодня, если заказ сделан до 18:00</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>ВкусВилл</h3>
+                <p>Свежие продукты прямо с фермы.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Помощь</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Оплата</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Возврат</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone"></i> 8 (800) 555-35-35</p>
+                <p><i class="fas fa-envelope"></i> support@vkusvill.ru</p>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2023 ВкусВилл. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Функции для корзины
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-message');
+            const template = document.getElementById('cart-item-template');
+            
+            // Очищаем контейнер
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                template.style.display = 'none';
+                updateSummary(0, 0);
+                return;
+            }
+            
+            emptyMsg.style.display = 'none';
+            template.style.display = 'none';
+            
+            // Добавляем каждый товар
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemElement = template.cloneNode(true);
+                itemElement.style.display = 'flex';
+                itemElement.dataset.id = item.id;
+                
+                // Заполняем данные
+                itemElement.querySelector('.cart-item-image').src = item.image;
+                itemElement.querySelector('h3').textContent = item.name;
+                itemElement.querySelector('.qty-input').value = item.quantity;
+                itemElement.querySelector('.product-price').textContent = item.price + ' ₽/шт';
+                
+                // Обновляем итог по товару
+                const itemTotal = item.price * item.quantity;
+                itemElement.querySelector('.item-total').textContent = itemTotal + ' ₽';
+                subtotal += itemTotal;
+                
+                // Обработчики кнопок
+                itemElement.querySelector('.minus').addEventListener('click', function() {
+                    updateQuantity(item.id, -1);
+                });
+                
+                itemElement.querySelector('.plus').addEventListener('click', function() {
+                    updateQuantity(item.id, 1);
+                });
+                
+                itemElement.querySelector('.remove-btn').addEventListener('click', function() {
+                    removeFromCart(item.id);
+                });
+                
+                // Изменение через input
+                itemElement.querySelector('.qty-input').addEventListener('change', function() {
+                    const newQty = parseInt(this.value);
+                    if (newQty > 0) {
+                        updateQuantity(item.id, newQty - item.quantity);
+                    }
+                });
+                
+                container.appendChild(itemElement);
+            });
+            
+            updateSummary(subtotal, subtotal);
+        }
+        
+        function updateQuantity(productId, change) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const item = cart.find(item => item.id === productId);
+            
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity < 1) {
+                    cart = cart.filter(item => item.id !== productId);
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                loadCart();
+            }
+        }
+        
+        function removeFromCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            loadCart();
+        }
+        
+        function updateSummary(subtotal, total) {
+            document.getElementById('subtotal').textContent = subtotal + ' ₽';
+            document.getElementById('total-price').textContent = total + ' ₽';
+            
+            // Бесплатная доставка от 1000 ₽
+            const deliveryElement = document.getElementById('delivery');
+            if (subtotal >= 1000) {
+                deliveryElement.textContent = 'Бесплатно';
+            } else {
+                deliveryElement.textContent = '200 ₽';
+                document.getElementById('total-price').textContent = (total + 200) + ' ₽';
+            }
+        }
+        
+        // Загружаем корзину при загрузке страницы
+        document.addEventListener('DOMContentLoaded', loadCart);
+    </script>
+</body>
+</html>

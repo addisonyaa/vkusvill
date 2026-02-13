@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аквасалат с проростками - ВкусВилл</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .product-detail { display: flex; flex-wrap: wrap; gap: 40px; margin: 40px 0; }
+        .product-gallery { flex: 1; min-width: 300px; }
+        .main-image { width: 100%; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .product-info-detail { flex: 1; min-width: 300px; }
+        .price-large { font-size: 36px; font-weight: bold; color: #2e7d32; margin: 15px 0; }
+        .weight-selector { display: flex; gap: 10px; margin: 20px 0; }
+        .weight-btn { padding: 10px 20px; border: 2px solid #ddd; background: white; border-radius: 8px; cursor: pointer; }
+        .weight-btn.active { border-color: #4CAF50; background: #e8f5e9; }
+        .add-to-cart-large { padding: 18px 40px; font-size: 18px; margin-top: 20px; }
+        .description { margin: 40px 0; padding: 25px; background: white; border-radius: 12px; }
+        .reviews { margin-top: 40px; }
+        .review-item { background: white; padding: 20px; margin-bottom: 15px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> Вкус<span>Вилл</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="catalog.html"><i class="fas fa-store"></i> Каталог</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> О нас</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-address-book"></i> Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-detail">
+            <!-- Галерея -->
+            <div class="product-gallery">
+                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Аквасалат с проростками" class="main-image">
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <img src="https://images.unsplash.com/photo-1540420828642-fca2c5c18abe?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer;">
+                </div>
+            </div>
+
+            <!-- Информация -->
+            <div class="product-info-detail">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div>
+                        <div class="product-rating">★ 4.5 (124 оценки)</div>
+                        <h1 style="font-size: 32px; margin: 10px 0; color: #2e7d32;">Аквасалат с проростками "Хрустящий"</h1>
+                        <p style="color: #666;">Артикул: VV-04512</p>
+                    </div>
+                    <div class="product-badge">Новинка</div>
+                </div>
+
+                <div class="price-large">250 ₽</div>
+
+                <!-- Выбор веса -->
+                <div>
+                    <h3 style="margin-bottom: 10px;">Вес:</h3>
+                    <div class="weight-selector">
+                        <button class="weight-btn active" data-price="250">150 г</button>
+                        <button class="weight-btn" data-price="450">300 г</button>
+                        <button class="weight-btn" data-price="800">600 г</button>
+                    </div>
+                </div>
+
+                <!-- Кнопка -->
+                <button class="add-to-cart add-to-cart-large" data-id="1" data-name="Аквасалат с проростками 'Хрустящий'" data-price="250">
+                    <i class="fas fa-cart-plus"></i> Добавить в корзину
+                </button>
+
+                <!-- Краткое описание -->
+                <div style="margin-top: 30px; background: #f0f9f0; padding: 20px; border-radius: 10px;">
+                    <p><i class="fas fa-check-circle" style="color: #4CAF50;"></i> <strong>Свежий</strong> — приготовлен сегодня</p>
+                    <p><i class="fas fa-check-circle" style="color: #4CAF50;"></i> <strong>Без консервантов</strong> — натуральные ингредиенты</p>
+                    <p><i class="fas fa-check-circle" style="color: #4CAF50;"></i> <strong>Срочная доставка</strong> — в течение 2 часов</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Полное описание -->
+        <div class="description">
+            <h2><i class="fas fa-info-circle"></i> Описание</h2>
+            <p>Свежий салат с хрустящими проростками подсолнечника, листьями айсберга, рукколой и заправкой из оливкового масла с лимонным соком. Идеальный выбор для легкого и полезного перекуса.</p>
+            <h3 style="margin-top: 20px;">Состав:</h3>
+            <p>Листья салата айсберг, проростки подсолнечника, руккола, оливковое масло extra virgin, лимонный сок, морская соль, перец черный молотый.</p>
+            <p><strong>Пищевая ценность на 100 г:</strong> белки — 2.1 г, жиры — 8.5 г, углеводы — 3.4 г, энергетическая ценность — 89 ккал.</p>
+        </div>
+
+        <!-- Отзывы -->
+        <div class="reviews">
+            <h2><i class="fas fa-comments"></i> Отзывы (18)</h2>
+            
+            <div class="review-item">
+                <div style="display: flex; justify-content: space-between;">
+                    <strong>Марина</strong>
+                    <div class="product-rating">★ 5.0</div>
+                </div>
+                <p style="color: #666; font-size: 14px;">15 января 2023</p>
+                <p>Очень свежий и хрустящий салат! Заправка лёгкая, не перебивает вкус зелени. Буду брать ещё.</p>
+            </div>
+
+            <div class="review-item">
+                <div style="display: flex; justify-content: space-between;">
+                    <strong>Алексей</strong>
+                    <div class="product-rating">★ 4.0</div>
+                </div>
+                <p style="color: #666; font-size: 14px;">10 января 2023</p>
+                <p>Вкусно, но проростков могло бы быть и побольше. В целом хороший салат за свои деньги.</p>
+            </div>
+
+            <button style="background: #f0f0f0; border: none; padding: 15px; width: 100%; border-radius: 8px; margin-top: 15px; cursor: pointer;">
+                Показать все отзывы
+            </button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>ВкусВилл</h3>
+                <p>Свежие продукты прямо с фермы.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Помощь</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Возврат товара</a></li>
+                    <li><a href="#">Вопросы и ответы</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone"></i> 8 (800) 555-35-35</p>
+                <p><i class="fas fa-envelope"></i> support@vkusvill.ru</p>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2023 ВкусВилл. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Выбор веса
+        document.querySelectorAll('.weight-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.weight-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const price = this.getAttribute('data-price');
+                document.querySelector('.price-large').textContent = price + ' ₽';
+            });
+        });
+
+        // Кнопка добавления
+        document.querySelector('.add-to-cart-large').addEventListener('click', function() {
+            const productId = this.getAttribute('data-id');
+            const productName = this.getAttribute('data-name');
+            const price = parseInt(this.getAttribute('data-price'));
+            const image = document.querySelector('.main-image').src;
+            
+            addToCart(productId, productName, price, image);
+        });
+    </script>
+</body>
+</html>

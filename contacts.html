@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - ВкусВилл</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contacts-container { display: flex; flex-wrap: wrap; gap: 40px; margin: 40px 0; }
+        .contact-info { flex: 1; min-width: 300px; }
+        .contact-form { flex: 1; min-width: 300px; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .contact-item { display: flex; align-items: start; margin-bottom: 25px; }
+        .contact-icon { font-size: 24px; color: #4CAF50; margin-right: 15px; min-width: 30px; }
+        .shops { margin: 50px 0; }
+        .shop-card { background: white; padding: 25px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .map-placeholder { background: #f0f9f0; height: 300px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #666; margin-top: 30px; }
+        .form-group { margin-bottom: 25px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-input, .form-textarea { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+        .form-textarea { height: 150px; resize: vertical; }
+        .submit-btn { background: #4CAF50; color: white; border: none; padding: 16px 30px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> Вкус<span>Вилл</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="catalog.html"><i class="fas fa-store"></i> Каталог</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> О нас</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-address-book"></i> Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="font-size: 32px; margin: 30px 0; color: #2e7d32;"><i class="fas fa-address-book"></i> Контакты</h1>
+        
+        <div class="contacts-container">
+            <!-- Информация -->
+            <div class="contact-info">
+                <h2 style="margin-bottom: 30px; color: #333;">Как с нами связаться</h2>
+                
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h3>Телефон</h3>
+                        <p style="font-size: 20px; font-weight: bold; color: #2e7d32;">8 (800) 555-35-35</p>
+                        <p>Единый номер для заказов и консультаций. Бесплатно по России.</p>
+                        <p style="color: #666; margin-top: 5px;">Ежедневно с 8:00 до 22:00</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h3>Электронная почта</h3>
+                        <p style="font-weight: bold;">info@vkusvill.ru</p>
+                        <p>Для общих вопросов и сотрудничества</p>
+                        <p style="font-weight: bold; margin-top: 10px;">support@vkusvill.ru</p>
+                        <p>Техническая поддержка и вопросы по заказам</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h3>Время работы</h3>
+                        <p><strong>Магазины:</strong> ежедневно с 9:00 до 21:00</p>
+                        <p><strong>Служба доставки:</strong> с 8:00 до 23:00</p>
+                        <p><strong>Колл-центр:</strong> с 8:00 до 22:00</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h3>Головной офис</h3>
+                        <p>Москва, ул. Фермерская, 15, бизнес-центр "Зелёный"</p>
+                        <p style="color: #666;">Для юридических писем и официальной корреспонденции</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Форма обратной связи -->
+            <div class="contact-form">
+                <h2 style="margin-bottom: 25px;">Написать нам</h2>
+                
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label class="form-label">Ваше имя *</label>
+                        <input type="text" class="form-input" placeholder="Иван Иванов" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" class="form-input" placeholder="example@mail.ru" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Тема</label>
+                        <select class="form-input">
+                            <option>Вопрос по заказу</option>
+                            <option>Сотрудничество</option>
+                            <option>Предложение</option>
+                            <option>Жалоба</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Сообщение *</label>
+                        <textarea class="form-textarea" placeholder="Опишите ваш вопрос или предложение..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Отправить сообщение
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Магазины -->
+        <section class="shops">
+            <h2 style="font-size: 28px; margin-bottom: 30px; color: #333;">Наши магазины в Москве</h2>
+            
+            <div class="shop-card">
+                <h3><i class="fas fa-store" style="color: #4CAF50;"></i> ВкусВилл на Арбате</h3>
+                <p><strong>Адрес:</strong> ул. Арбат, 25</p>
+                <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+                <p><strong>Время работы:</strong> 9:00-21:00 (без выходных)</p>
+                <p><strong>Особенности:</strong> Детская комната, дегустационный зал, парковка</p>
+            </div>
+            
+            <div class="shop-card">
+                <h3><i class="fas fa-store" style="color: #4CAF50;"></i> ВкусВилл на Проспекте Мира</h3>
+                <p><strong>Адрес:</strong> Проспект Мира, 108, стр. 1</p>
+                <p><strong>Телефон:</strong> +7 (495) 987-65-43</p>
+                <p><strong>Время работы:</strong> 9:00-22:00 (без выходных)</p>
+                <p><strong>Особенности:</strong> Кафе, кулинария, отдел готовой еды</p>
+            </div>
+            
+            <div class="shop-card">
+                <h3><i class="fas fa-store" style="color: #4CAF50;"></i> ВкусВилл в Филях</h3>
+                <p><strong>Адрес:</strong> Багратионовский проезд, 5, ТРК "Филион"</p>
+                <p><strong>Телефон:</strong> +7 (495) 555-12-34</p>
+                <p><strong>Время работы:</strong> 10:00-22:00 (без выходных)</p>
+                <p><strong>Особенности:</strong> Собственная пекарня, терраса, wi-fi</p>
+            </div>
+        </section>
+        
+        <!-- Карта -->
+        <div class="map-placeholder">
+            <div style="text-align: center;">
+                <i class="fas fa-map-marked-alt" style="font-size: 60px; color: #4CAF50; margin-bottom: 15px;"></i>
+                <h3 style="color: #333;">Интерактивная карта</h3>
+                <p>Здесь будет карта с нашими магазинами</p>
+                <button style="background: #4CAF50; color: white; border: none; padding: 12px 25px; border-radius: 8px; margin-top: 15px; cursor: pointer;">
+                    <i class="fas fa-map"></i> Открыть карту
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>ВкусВилл</h3>
+                <p>Натуральные фермерские продукты с доставкой.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:88005553535">8 (800) 555-35-35</a></li>
+                    <li><a href="mailto:info@vkusvill.ru">info@vkusvill.ru</a></li>
+                    <li><a href="#">Реквизиты компании</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Мы в соцсетях</h3>
+                <p>
+                    <a href="#" style="color: #4CAF50; font-size: 24px; margin-right: 15px;"><i class="fab fa-vk"></i></a>
+                    <a href="#" style="color: #4CAF50; font-size: 24px; margin-right: 15px;"><i class="fab fa-telegram"></i></a>
+                    <a href="#" style="color: #4CAF50; font-size: 24px;"><i class="fab fa-instagram"></i></a>
+                </p>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2023 ВкусВилл. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Форма обратной связи
+        document.getElementById('feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Ваше сообщение отправлено. Мы ответим в течение 24 часов.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

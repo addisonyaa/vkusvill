@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - ВкусВилл</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Стили для фильтров */
+        .filters {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        .filter-group h3 {
+            margin-bottom: 10px;
+            color: #2e7d32;
+            font-size: 18px;
+        }
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover {
+            border-color: #4CAF50;
+        }
+        .filter-btn.active {
+            background: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .price-input {
+            width: 100px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .apply-filters {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .reset-filters {
+            background: #f5f5f5;
+            color: #666;
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .products-count {
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 18px;
+        }
+        .sorting {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .sort-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> Вкус<span>Вилл</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="catalog.html"><i class="fas fa-store"></i> Каталог</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> О нас</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-address-book"></i> Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="font-size: 32px; margin: 30px 0; color: #2e7d32;">🛒 Каталог продуктов</h1>
+        
+        <!-- Фильтры -->
+        <div class="filters">
+            <div class="filter-header">
+                <div>
+                    <h2 style="margin: 0; color: #333;">Фильтры</h2>
+                    <div class="products-count">Найдено: <span id="products-count">24</span> товара</div>
+                </div>
+                <div class="sorting">
+                    <span>Сортировка:</span>
+                    <select class="sort-select" id="sort-select">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">По возрастанию цены</option>
+                        <option value="price-desc">По убыванию цены</option>
+                        <option value="rating">По рейтингу</option>
+                        <option value="new">Сначала новинки</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Категория</h3>
+                <div class="filter-options" id="category-filters">
+                    <button class="filter-btn active" data-category="all">Все</button>
+                    <button class="filter-btn" data-category="vegetables">Овощи и фрукты</button>
+                    <button class="filter-btn" data-category="dairy">Молочные продукты</button>
+                    <button class="filter-btn" data-category="meat">Мясо и птица</button>
+                    <button class="filter-btn" data-category="bakery">Бакалея</button>
+                    <button class="filter-btn" data-category="drinks">Напитки</button>
+                    <button class="filter-btn" data-category="ready">Готовая еда</button>
+                    <button class="filter-btn" data-category="sweets">Сладости</button>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Рейтинг</h3>
+                <div class="filter-options" id="rating-filters">
+                    <button class="filter-btn active" data-rating="all">Любой</button>
+                    <button class="filter-btn" data-rating="4">4+ ★</button>
+                    <button class="filter-btn" data-rating="4.5">4.5+ ★</button>
+                    <button class="filter-btn" data-rating="4.8">4.8+ ★</button>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Цена, ₽</h3>
+                <div class="price-range">
+                    <input type="number" id="price-min" class="price-input" placeholder="от 50" min="0">
+                    <span>—</span>
+                    <input type="number" id="price-max" class="price-input" placeholder="до 5000" min="0">
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Наличие</h3>
+                <div class="filter-options">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="in-stock" checked>
+                        <span>Только в наличии</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="apply-filters" id="apply-filters">
+                    <i class="fas fa-filter"></i> Применить фильтры
+                </button>
+                <button class="reset-filters" id="reset-filters">
+                    <i class="fas fa-redo"></i> Сбросить
+                </button>
+            </div>
+        </div>
+
+        <!-- Сетка товаров -->
+        <div class="products-grid" id="products-grid">
+            <!-- Товары будут загружаться через JavaScript -->
+        </div>
+        
+        <!-- Пагинация -->
+        <div style="display: flex; justify-content: center; margin: 50px 0;">
+            <button style="padding: 12px 25px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; cursor: pointer;">
+                <i class="fas fa-chevron-left"></i> Назад
+            </button>
+            <div style="display: flex; gap: 10px; margin: 0 20px;">
+                <button style="padding: 12px 18px; background: #4CAF50; color: white; border: none; border-radius: 8px;">1</button>
+                <button style="padding: 12px 18px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; cursor: pointer;">2</button>
+                <button style="padding: 12px 18px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; cursor: pointer;">3</button>
+            </div>
+            <button style="padding: 12px 25px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; cursor: pointer;">
+                Вперед <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>ВкусВилл</h3>
+                <p>Натуральные фермерские продукты с доставкой по городу.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Категории</h3>
+                <ul class="footer-links">
+                    <li><a href="catalog.html?category=vegetables">Овощи и фрукты</a></li>
+                    <li><a href="catalog.html?category=dairy">Молочные продукты</a></li>
+                    <li><a href="catalog.html?category=meat">Мясо и птица</a></li>
+                    <li><a href="catalog.html?category=bakery">Бакалея</a></li>
+                    <li><a href="catalog.html?category=drinks">Напитки</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone"></i> 8 (800) 555-35-35</p>
+                <p><i class="fas fa-envelope"></i> info@vkusvill.ru</p>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2023 ВкусВилл. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Данные товаров
+        const products = [
+            {id: 1, name: "Аквасалат с проростками 'Хрустящий'", category: "vegetables", price: 250, weight: "150 г", rating: 4.5, badge: "Новинка", image: "https://irecommend.ru/sites/default/files/product-images/154492/HqNF9lSl8ibqtNWAg32mA.jpg", inStock: true},
+            {id: 2, name: "Чайный напиток 'Жасмин'", category: "drinks", price: 328, weight: "35 г", rating: 4.2, badge: "Новинка", image: "https://cdn1.ozone.ru/s3/multimedia-v/c600/6729424951.jpg", inStock: true},
+            {id: 3, name: "Чипсы протеиновые 'Сливочный сыр'", category: "sweets", price: 211, weight: "30 г", rating: 4.7, badge: "Хит", image: "https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/2556001/v1NXJMokx7riPiMsjswjCw.jpeg", inStock: true},
+            {id: 4, name: "Йогурт греческий с мёдом", category: "dairy", price: 189, weight: "200 г", rating: 4.8, badge: "Хит", image: "https://main-cdn.sbermegamarket.ru/big2/hlr-system/213/334/801/541/917/58/100026605614b0.jpg", inStock: true},
+            {id: 5, name: "Пицца Маргарита", category: "ready", price: 420, weight: "450 г", rating: 4.6, badge: "", image: "https://img.vkusvill.ru/pim/images/site_LargeWebP/84a26924-84b4-427f-81c5-1835207fd3c8.webp?1726669531.7591", inStock: true},
+            {id: 6, name: "Сок яблочный", category: "drinks", price: 280, weight: "1 л", rating: 4.3, badge: "Новинка", image: "https://ecomeel.ru/wp-content/uploads/2021/01/yabloko-1-l.png", inStock: true},
+            {id: 7, name: "Чай зелёный с жасмином", category: "drinks", price: 320, weight: "110 г", rating: 4.5, badge: "", image: "https://ir.ozone.ru/s3/multimedia-1-r/c1000/6936025203.jpg", inStock: true},
+            {id: 8, name: "Помидоры черри", category: "vegetables", price: 190, weight: "300 г", rating: 4.4, badge: "", image: "https://img.vkusvill.ru/pim/images/site_MiniWebP/a4433669-2bb7-49f4-809d-f72290f3715d.webp?1712260982.1699", inStock: true},
+            {id: 9, name: "Куриная грудка", category: "meat", price: 450, weight: "500 г", rating: 4.7, badge: "", image: "https://cdn-irec.r-99.com/sites/default/files/product-images/79756/pV3mNuEKY0sOgQ7C8fbtg.jpg", inStock: true},
+            {id: 10, name: "Молоко 3.2%", category: "dairy", price: 95, weight: "1 л", rating: 4.6, badge: "", image: "https://cdn.ime.by/UserFiles/images/catalog/Goods/7351/00837351/norm/00837351.n_1.png", inStock: true},
+            {id: 11, name: "Шоколад горький 85%", category: "sweets", price: 210, weight: "100 г", rating: 4.9, badge: "Хит", image: "https://ir.ozone.ru/s3/multimedia-1-6/c1000/7135418274.jpg", inStock: true},
+            {id: 12, name: "Хлеб цельнозерновой", category: "bakery", price: 85, weight: "400 г", rating: 4.5, badge: "", image: "https://img.vkusvill.ru/pim/images/site_LargeWebP/0fbe470f-2699-48a5-b805-7a574b667e6d.webp?1714726031.5738", inStock: true},
+            {id: 13, name: "Авокадо Хасс", category: "vegetables", price: 120, weight: "1 шт", rating: 4.3, badge: "", image: "https://ir.ozone.ru/s3/multimedia-1-c/c1000/7995103752.jpg", inStock: false},
+            {id: 14, name: "Сыр пармезан", category: "dairy", price: 890, weight: "200 г", rating: 4.8, badge: "", image: "https://ir.ozone.ru/s3/multimedia-1-s/c1000/7131722716.jpg", inStock: true},
+            {id: 15, name: "Говядина вырезка", category: "meat", price: 1200, weight: "1 кг", rating: 4.9, badge: "Хит", image: "https://leko.market/images/thumbnails/1181/971/detailed/430/356_1_1.jpg", inStock: true},
+            {id: 16, name: "Кофе молотый", category: "drinks", price: 550, weight: "250 г", rating: 4.7, badge: "", image: "https://avatars.mds.yandex.net/get-mpic/12639434/2a000001909c1c3356c2555a5ef203dcf32f/orig", inStock: true},
+            {id: 17, name: "Мёд цветочный", category: "bakery", price: 380, weight: "500 г", rating: 4.8, badge: "", image: "https://www.deloks.ru/upload/iblock/488/108x47odd7o3eyd5fjhk0t7p1o6i9svr/med_medovye_vechera_tsvetochnyy_500_g_1_full.jpg", inStock: true},
+            {id: 18, name: "Салат Цезарь", category: "ready", price: 320, weight: "350 г", rating: 4.4, badge: "", image: "https://justsovet.ru/wp-content/uploads/2017/01/salat_cezar_2.jpg", inStock: true},
+            {id: 19, name: "Печенье овсяное", category: "sweets", price: 150, weight: "250 г", rating: 4.6, badge: "", image: "https://ir.ozone.ru/s3/multimedia-t/c1000/6562419821.jpg", inStock: true},
+            {id: 20, name: "Лосось слабосолёный", category: "meat", price: 780, weight: "200 г", rating: 4.9, badge: "Новинка", image: "https://cdn1.ozone.ru/s3/multimedia-1-t/c600/7320845909.jpg", inStock: true},
+            {id: 21, name: "Оливковое масло", category: "bakery", price: 650, weight: "500 мл", rating: 4.7, badge: "", image: "https://ir-3.ozone.ru/s3/multimedia-1/c1000/6691141477.jpg", inStock: true},
+            {id: 22, name: "Творог 5%", category: "dairy", price: 140, weight: "200 г", rating: 4.5, badge: "", image: "https://sizorder.kz/image/cache/catalog/555/8a4789d9-9348-429b-adc1-4430bbbe5d9a-813x1000.jpg", inStock: true},
+            {id: 23, name: "Энергетический батончик", category: "sweets", price: 95, weight: "50 г", rating: 4.2, badge: "", image: "https://tse2.mm.bing.net/th/id/OIP.TgP_SaRvYjvD_0mVoi_7YwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3", inStock: false},
+            {id: 24, name: "Минеральная вода", category: "drinks", price: 65, weight: "1.5 л", rating: 4.1, badge: "", image: "https://main-cdn.sbermegamarket.ru/big2/hlr-system/-20/175/275/835/261/641/100074419102b0.jpg", inStock: true}
+        ];
+
+        // Текущие фильтры
+        let currentCategory = "all";
+        let currentRating = "all";
+        let minPrice = 0;
+        let maxPrice = 5000;
+        let onlyInStock = true;
+        let currentSort = "default";
+
+        // Загрузка товаров
+        function loadProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            // Фильтрация
+            let filtered = products.filter(product => {
+                // Категория
+                if (currentCategory !== "all" && product.category !== currentCategory) return false;
+                
+                // Рейтинг
+                if (currentRating !== "all" && product.rating < parseFloat(currentRating)) return false;
+                
+                // Цена
+                if (product.price < minPrice || product.price > maxPrice) return false;
+                
+                // Наличие
+                if (onlyInStock && !product.inStock) return false;
+                
+                return true;
+            });
+            
+            // Сортировка
+            filtered.sort((a, b) => {
+                switch(currentSort) {
+                    case "price-asc": return a.price - b.price;
+                    case "price-desc": return b.price - a.price;
+                    case "rating": return b.rating - a.rating;
+                    case "new": 
+                        // Новинки с бейджами в начале
+                        if (a.badge === "Новинка" && b.badge !== "Новинка") return -1;
+                        if (a.badge !== "Новинка" && b.badge === "Новинка") return 1;
+                        return 0;
+                    default: return 0;
+                }
+            });
+            
+            // Отображение
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.dataset.id = product.id;
+                
+                card.innerHTML = `
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-rating">★ ${product.rating}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-weight">${product.weight}</p>
+                        <p class="product-price">${product.price} ₽</p>
+                        <button class="add-to-cart ${!product.inStock ? 'disabled' : ''}" 
+                                ${!product.inStock ? 'disabled' : ''}>
+                            ${product.inStock ? 'В корзину' : 'Нет в наличии'}
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+            
+            // Обновление счетчика
+            document.getElementById('products-count').textContent = filtered.length;
+            
+            // Добавление обработчиков для кнопок
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                if (!button.classList.contains('disabled')) {
+                    button.addEventListener('click', function() {
+                        const card = this.closest('.product-card');
+                        const productId = card.dataset.id;
+                        const product = products.find(p => p.id == productId);
+                        
+                        if (product) {
+                            addToCart(product.id, product.name, product.price, product.image);
+                        }
+                    });
+                }
+            });
+        }
+
+        // Инициализация фильтров
+        function initFilters() {
+            // Категории
+            document.querySelectorAll('#category-filters .filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('#category-filters .filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.dataset.category;
+                });
+            });
+            
+            // Рейтинг
+            document.querySelectorAll('#rating-filters .filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('#rating-filters .filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentRating = this.dataset.rating;
+                });
+            });
+            
+            // Применить фильтры
+            document.getElementById('apply-filters').addEventListener('click', function() {
+                minPrice = parseInt(document.getElementById('price-min').value) || 0;
+                maxPrice = parseInt(document.getElementById('price-max').value) || 5000;
+                onlyInStock = document.getElementById('in-stock').checked;
+                loadProducts();
+            });
+            
+            // Сброс фильтров
+            document.getElementById('reset-filters').addEventListener('click', function() {
+                currentCategory = "all";
+                currentRating = "all";
+                minPrice = 0;
+                maxPrice = 5000;
+                onlyInStock = true;
+                currentSort = "default";
+                
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.category === "all" || btn.dataset.rating === "all") {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                document.getElementById('price-min').value = '';
+                document.getElementById('price-max').value = '';
+                document.getElementById('in-stock').checked = true;
+                document.getElementById('sort-select').value = "default";
+                
+                loadProducts();
+            });
+            
+            // Сортировка
+            document.getElementById('sort-select').addEventListener('change', function() {
+                currentSort = this.value;
+                loadProducts();
+            });
+            
+            // Загрузка по Enter в полях цены
+            document.getElementById('price-min').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') document.getElementById('apply-filters').click();
+            });
+            
+            document.getElementById('price-max').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') document.getElementById('apply-filters').click();
+            });
+        }
+
+        // Загрузка при старте
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            initFilters();
+        });
+    </script>
+</body>
+</html>

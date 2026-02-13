@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВкусВилл - Натуральные продукты</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> Вкус<span>Вилл</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="catalog.html"><i class="fas fa-store"></i> Каталог</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> О нас</a></li>
+                    <li><a href="contacts.html"><i class="fas fa-address-book"></i> Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="container">
+        <section style="margin: 40px 0; text-align: center;">
+            <h1 style="color: #2e7d32; font-size: 36px; margin-bottom: 10px;">Натуральные продукты с доставкой</h1>
+            <p style="font-size: 18px; color: #666;">Свежие фермерские продукты прямо к вашему столу</p>
+        </section>
+
+        <!-- НОВИНКИ -->
+        <section>
+            <h2 style="font-size: 28px; margin: 40px 0 20px; color: #333;">🔥 Новинки</h2>
+            <div class="products-grid">
+                <!-- Карточка 1 -->
+                <div class="product-card" data-id="1">
+                    <div class="product-badge">Новинка</div>
+                    <img src="images\аквасалат.jpg" alt="Салат" class="product-image">
+                    <div class="product-info">
+                        <div class="product-rating">★ 4.5</div>
+                        <h3 class="product-title">Аквасалат с проростками "Хрустящий"</h3>
+                        <p class="product-weight">150 г</p>
+                        <p class="product-price">250 ₽</p>
+                        <button class="add-to-cart">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="product-card" data-id="2">
+                    <div class="product-badge">Новинка</div>
+                    <img src="images\чай жасмин.jpg" alt="Чай" class="product-image">
+                    <div class="product-info">
+                        <div class="product-rating">★ 4.2</div>
+                        <h3 class="product-title">Чайный напиток "Жасмин"</h3>
+                        <p class="product-weight">35 г</p>
+                        <p class="product-price">328 ₽</p>
+                        <button class="add-to-cart">В корзину</button>
+                    </div>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="product-card" data-id="3">
+                    <div class="product-badge">Хит</div>
+                    <img src="images\чипсы прот.jpeg" alt="Чипсы" class="product-image">
+                    <div class="product-info">
+                        <div class="product-rating">★ 4.7</div>
+                        <h3 class="product-title">Чипсы протеиновые "Сливочный сыр"</h3>
+                        <p class="product-weight">30 г</p>
+                        <p class="product-price">211 ₽</p>
+                        <button class="add-to-cart">В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КАТЕГОРИИ -->
+        <section style="margin: 60px 0;">
+            <h2 style="font-size: 28px; margin-bottom: 30px; color: #333;">🏷️ Категории</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <a href="catalog.html" style="text-decoration: none; color: inherit;">
+                    <div style="background: white; padding: 25px; border-radius: 10px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                        <i class="fas fa-utensils" style="font-size: 40px; color: #4CAF50; margin-bottom: 15px;"></i>
+                        <h3 style="color: #2e7d32;">Готовая еда</h3>
+                    </div>
+                </a>
+                <a href="catalog.html" style="text-decoration: none; color: inherit;">
+                    <div style="background: white; padding: 25px; border-radius: 10px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                        <i class="fas fa-cookie-bite" style="font-size: 40px; color: #4CAF50; margin-bottom: 15px;"></i>
+                        <h3 style="color: #2e7d32;">Сладости, десерты</h3>
+                    </div>
+                </a>
+                <a href="catalog.html" style="text-decoration: none; color: inherit;">
+                    <div style="background: white; padding: 25px; border-radius: 10px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                        <i class="fas fa-gift" style="font-size: 40px; color: #4CAF50; margin-bottom: 15px;"></i>
+                        <h3 style="color: #2e7d32;">Подарочные наборы</h3>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>ВкусВилл</h3>
+                <p>Натуральные фермерские продукты с доставкой по городу. Качество, которое вы можете почувствовать.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Меню</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone"></i> 8 (800) 555-35-35</p>
+                <p><i class="fas fa-envelope"></i> info@vkusvill.ru</p>
+                <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Примерная, 10</p>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2023 ВкусВилл. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- ПОДКЛЮЧЕНИЕ JS -->
+    <script src="script.js"></script>
+</body>
+</html>
